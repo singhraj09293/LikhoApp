@@ -5,6 +5,7 @@ import 'package:notes_app/Models/foldermodel.dart';
 import 'package:notes_app/Models/notesmodel.dart';
 import 'package:notes_app/pages/folders.dart';
 import 'package:notes_app/pages/home_page.dart';
+import 'package:notes_app/pages/splash_screen.dart';
 import 'package:notes_app/provider/folder_provider.dart';
 import 'package:notes_app/provider/notes_provider.dart';
 import 'package:notes_app/provider/theme_model.dart';
@@ -54,7 +55,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.dark(surface: Color(0xFF2C2C2C)),
       ),
       themeMode: themeProvider.isDark ? ThemeMode.dark : ThemeMode.light,
-      home: Folders(),
+      home: SplashScreen(),
     );
   }
 }

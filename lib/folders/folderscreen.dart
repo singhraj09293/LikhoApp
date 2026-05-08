@@ -5,16 +5,27 @@ import 'package:notes_app/provider/notes_provider.dart';
 import 'package:notes_app/provider/theme_model.dart';
 import 'package:provider/provider.dart';
 
-class Folderscreen extends StatelessWidget {
+class Folderscreen extends StatefulWidget {
   final String folderName;
   const Folderscreen({super.key, required this.folderName});
 
+  @override
+  State<Folderscreen> createState() => _FolderscreenState();
+}
+
+class _FolderscreenState extends State<Folderscreen> {
+  String searchText = '';
   @override
   Widget build(BuildContext context) {
     final provider = context
         .watch<NotesProvider>()
         .notesModel
-        .where((notes) => notes.folderName == folderName && !notes.isTrashed)
+        .where(
+          (notes) =>
+              notes.folderName == widget.folderName &&
+              !notes.isTrashed &&
+              notes.title.toLowerCase().contains(searchText.toLowerCase()),
+        )
         .toList();
     final themeProvider = context.watch<ThemeModel>();
     return Scaffold(
@@ -33,7 +44,7 @@ class Folderscreen extends StatelessWidget {
                       title: '',
                       desc: '',
                       index: -1,
-                      folderName: folderName,
+                      folderName: widget.folderName,
                     );
                   },
                 ),
@@ -89,6 +100,11 @@ class Folderscreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 7.0),
                 child: TextField(
+                  onChanged: (value) {
+                    setState(() {
+                      searchText = value;
+                    });
+                  },
                   textAlign: TextAlign.start,
                   decoration: InputDecoration(
                     fillColor: Colors.white,
@@ -106,7 +122,7 @@ class Folderscreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 15),
               child: Text(
-                folderName,
+                widget.folderName,
                 textAlign: TextAlign.left,
                 style: TextStyle(
                   color: Theme.of(context).textTheme.bodyLarge?.color,
@@ -163,7 +179,7 @@ class Folderscreen extends StatelessWidget {
                                 title: provider[index].title,
                                 desc: provider[index].desciption,
                                 index: actualIndex,
-                                folderName: folderName,
+                                folderName: widget.folderName,
                               );
                             },
                           ),
